@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for ahlam zulfadli firdaus</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Dancing Script, Lora, Courier Prime -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#fdf6e3',
+            cream: '#f3e8ce',
+            sepia: '#5c4033',
+            sepiaDark: '#3d2920',
+            dustyRose: '#b56576',
+            roseDark: '#8e4858',
+            antiqueGold: '#c9a227',
+            nightBg: '#1c1824',
+            nightCard: '#282233',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            body: ['"Lora"', 'serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Warm Parchment & Subtle Paper Grain */
+    body {
+      background-color: #fdf6e3;
+      color: #5c4033;
+      font-family: 'Lora', serif;
+      background-image:
+        radial-gradient(rgba(181, 101, 118, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(92, 64, 51, 0.04) 1px, transparent 0);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background-color 0.7s ease, color 0.7s ease;
+    }
+
+    body.night-glow {
+      background-color: #1c1824;
+      color: #f3e8ce;
+      background-image:
+        radial-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+    }
+
+    .paper-vignette {
+      box-shadow: inset 0 0 120px rgba(92, 64, 51, 0.14);
+    }
+    body.night-glow .paper-vignette {
+      box-shadow: inset 0 0 140px rgba(201, 162, 39, 0.08);
+    }
+
+    /* Vintage Card */
+    .vintage-card {
+      background-color: #fffbf0;
+      border: 1px solid rgba(201, 162, 39, 0.32);
+      box-shadow: 0 12px 28px rgba(92, 64, 51, 0.12), 0 2px 6px rgba(92, 64, 51, 0.06);
+      position: relative;
+      transition: background-color 0.6s ease, border-color 0.6s ease, color 0.6s ease;
+    }
+    body.night-glow .vintage-card {
+      background-color: #282233;
+      border-color: rgba(201, 162, 39, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      color: #f3e8ce;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #d47a8b 0%, #b56576 55%, #7a3645 100%);
+      box-shadow:
+        0 8px 20px rgba(92, 64, 51, 0.38),
+        inset 0 2px 4px rgba(255, 230, 235, 0.35),
+        inset 0 -3px 6px rgba(50, 15, 22, 0.5);
+      border: 2px solid rgba(255, 235, 235, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 26px rgba(92, 64, 51, 0.48);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(181, 101, 118, 0.45); }
+      50% { box-shadow: 0 0 0 16px rgba(181, 101, 118, 0); }
+    }
+    .seal-pulse {
+      animation: pulseSeal 2.2s infinite;
+    }
+
+    /* Intro Overlay Transition */
+    #intro-screen {
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+    }
+    #intro-screen.opened {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Floating Petals / Stars */
+    @keyframes floatParticle {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-105vh) translateX(40px) rotate(220deg); opacity: 0; }
+    }
+    .floating-particle {
+      position: fixed;
+      bottom: -24px;
+      pointer-events: none;
+      z-index: 4;
+      animation: floatParticle linear infinite;
+    }
+
+    /* Heart Confetti Burst */
+    @keyframes heartPop {
+      0% { transform: translateY(0) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-140px) scale(1.3) rotate(25deg); opacity: 0; }
+    }
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 150;
+      animation: heartPop 1.35s ease-out forwards;
+    }
+
+    /* Folded Note Accordion */
+    .fold-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.85s ease, opacity 0.7s ease 0.15s;
+    }
+    .fold-open .fold-content {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    /* 3D Flip Cards (Poetry & Memory Match) */
+    .perspective { perspective: 1000px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #fffdf7;
+      color: #5c4033;
+      padding: 12px 12px 26px 12px;
+      border: 1px solid rgba(92, 64, 51, 0.12);
+      box-shadow: 0 12px 24px rgba(92, 64, 51, 0.16), 0 2px 6px rgba(92, 64, 51, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) !important;
+      z-index: 20;
+      box-shadow: 0 20px 36px rgba(92, 64, 51, 0.26);
+    }
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 20px;
+      background: rgba(181, 101, 118, 0.32);
+      border: 1px solid rgba(181, 101, 118, 0.22);
+      z-index: 10;
+    }
+
+    /* Vintage Stamp */
+    .vintage-stamp {
+      border: 2px dashed rgba(181, 101, 118, 0.55);
+      background: rgba(243, 232, 206, 0.65);
+      transform: rotate(5deg);
+    }
+
+    /* Vinyl Disc Spin */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin { animation: spinVinyl 4s linear infinite; }
+
+    /* Custom Slider */
+    input[type="range"].vintage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2d1b2;
+      outline: none;
+    }
+    input[type="range"].vintage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #b56576;
+      border: 3px solid #fdf6e3;
+      box-shadow: 0 2px 6px rgba(92, 64, 51, 0.35);
+      cursor: pointer;
+    }
+
+    /* Typewriter Cursor */
+    .cursor-blink::after {
+      content: '|';
+      animation: blink 0.9s infinite;
+      color: #b56576;
+      margin-left: 2px;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Pin */
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #d47a8b, #b56576);
+      box-shadow: 0 3px 6px rgba(92, 64, 51, 0.32);
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body class="paper-vignette min-h-screen selection:bg-dustyRose selection:text-parchment">
+
+  <!-- Background Floating Particles (Petals / Stars) -->
+  <div id="particle-container" aria-hidden="true"></div>
+
+  <!-- Non-blocking Toast Message -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[180] hidden">
+    <div class="bg-sepiaDark text-parchment px-5 py-2.5 rounded-full shadow-xl border border-antiqueGold/40 font-body text-sm flex items-center gap-2">
+      <span id="toast-icon">💌</span>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- 1. INTERACTIVE VINTAGE ENVELOPE INTRO SCREEN (WAX SEAL) -->
+  <div id="intro-screen" class="fixed inset-0 z-[160] bg-parchment flex flex-col items-center justify-center p-6 text-center paper-vignette">
+    <div class="max-w-lg w-full vintage-card rounded-3xl p-8 sm:p-12 border-2 border-antiqueGold/35 shadow-2xl">
+      <div class="vintage-stamp inline-block px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-dustyRose mb-6">
+        Special Delivery • 9.7 km • Air Mail
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-sepia leading-tight">
+        for ahlam zulfadli firdaus
+      </h1>
+      <p class="font-script text-2xl sm:text-3xl text-dustyRose mt-3">
+        Sealed just for you, Sayang
+      </p>
+
+      <div class="mt-10 flex flex-col items-center">
+        <button onclick="openIntroEnvelope()" class="wax-seal seal-pulse w-24 h-24 rounded-full flex items-center justify-center text-parchment font-script text-2xl sm:text-3xl tracking-wider cursor-pointer">
+          OPEN
+        </button>
+        <p class="font-mono text-xs uppercase tracking-widest text-sepia/70 mt-5 animate-pulse">
+          Tap the wax seal to open
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR POLAROID ZOOM -->
+  <div id="lightbox" class="fixed inset-0 z-[170] bg-sepiaDark/85 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-md w-full bg-[#fffdf7] p-4 pb-6 rounded-xl shadow-2xl relative text-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-dustyRose text-parchment font-bold shadow-md hover:bg-roseDark">✕</button>
+      <img id="lb-img" src="" alt="Zoomed Polaroid" class="w-full max-h-[65vh] object-cover rounded-lg mb-3" />
+      <p id="lb-caption" class="font-script text-2xl text-sepia"></p>
+    </div>
+  </div>
+
+  <!-- 8. FLOATING VINYL PLAYER (BOTTOM-RIGHT) -->
+  <div class="fixed bottom-4 right-4 z-50 w-[290px] sm:w-[325px] vintage-card rounded-2xl p-3 border-2 border-dustyRose/30 shadow-2xl backdrop-blur-sm">
+    <div class="flex items-center gap-3">
+      <div id="vinyl-disc" class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center border-2 border-sepia/30 shadow-md"
+           style="background: repeating-radial-gradient(circle, #211b19 0px, #211b19 3px, #3b2f2a 4px, #211b19 6px);">
+        <div class="w-4 h-4 rounded-full bg-dustyRose border border-antiqueGold flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-parchment"></div>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p id="track-title" class="font-display text-sm font-semibold truncate">Pretty Boy • With Me</p>
+        <p id="track-artist" class="font-body text-xs italic opacity-75 truncate">The Neighbourhood • Audio Only</p>
+        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+          <button onclick="toggleSong()" class="px-3 py-1 rounded-full bg-dustyRose text-parchment text-xs font-sans font-medium hover:bg-roseDark transition flex items-center gap-1 shadow-sm">
+            <span id="play-icon">▶</span>
+            <span id="play-text">Play</span>
+          </button>
+          <label for="song-file-input" class="cursor-pointer px-2.5 py-1 rounded-full bg-cream text-sepia border border-antiqueGold/40 text-xs font-sans hover:bg-dustyRose/20 transition truncate">
+            Load Audio
+          </label>
+          <input id="song-file-input" type="file" accept="audio/*,video/*" class="hidden" onchange="loadLocalSong(event)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Element Only (No Video Element) -->
+    <audio id="bg-song" src="v15044gf0000d7aqf6fog65git8id4mg.mp4" loop preload="auto"></audio>
+
+    <p id="song-status" class="text-[11px] font-mono opacity-75 text-center mt-1.5 truncate">
+      Track: With Me (v15044gf0000d7aqf6fog65git8id4mg.mp4) • Audio only
+    </p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <header class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-6 text-center">
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+      <button onclick="toggleNightGlow()" id="night-toggle-btn" class="px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 text-xs font-mono uppercase tracking-wider hover:bg-dustyRose hover:text-parchment transition shadow-sm">
+        🌙 Turn on Night Glow
+      </button>
+      <button onclick="toggleParticles()" id="particle-toggle-btn" class="px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 text-xs font-mono uppercase tracking-wider hover:bg-dustyRose hover:text-parchment transition shadow-sm">
+        🌸 Floating Petals: ON
+      </button>
+    </div>
+
+    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+      for ahlam zulfadli firdaus
+    </h1>
+    <p class="font-script text-2xl sm:text-3xl text-dustyRose mt-2">
+      Every little corner of this page is written for you, Sayang
+    </p>
+
+    <nav class="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-body">
+      <a href="#goodnight" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">Goodnight</a>
+      <a href="#apology" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">Apology</a>
+      <a href="#journey" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">9.7 km</a>
+      <a href="#poetry" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">Poetry</a>
+      <a href="#gallery" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">Top 5 Photos</a>
+      <a href="#games" class="px-3.5 py-1.5 rounded-full bg-cream/90 text-sepia hover:bg-dustyRose hover:text-parchment border border-antiqueGold/30 transition shadow-sm">Mini-Games</a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pb-32 space-y-20">
+
+    <!-- 2. GOODNIGHT NOTE (INTERACTIVE TYPEWRITER + NIGHT GLOW) -->
+    <section id="goodnight" class="scroll-mt-10">
+      <div class="vintage-card rounded-3xl p-7 sm:p-10 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-antiqueGold/35 pb-4 mb-6">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-dustyRose">Opening Note • Typewriter Edition</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1">Goodnight, Sayang</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="revealGoodnightInstant()" class="px-3.5 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 text-xs font-mono hover:bg-dustyRose hover:text-parchment transition">
+              ✦ Reveal All
+            </button>
+            <button onclick="replayTypewriter()" class="px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 text-xs font-mono hover:bg-dustyRose hover:text-parchment transition">
+              ↻ Replay Typewriter
+            </button>
+          </div>
+        </div>
+
+        <p id="typewriter-text" class="font-body text-lg sm:text-xl leading-relaxed italic min-h-[160px] cursor-blink"></p>
+      </div>
+    </section>
+
+    <!-- 3. EXPANDED APOLOGY LETTER (INTERACTIVE FOLDED NOTE) -->
+    <section id="apology" class="scroll-mt-10">
+      <div class="text-center mb-7">
+        <p class="font-script text-2xl text-dustyRose">Chapter I</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold">A Folded Apology Note</h2>
+      </div>
+
+      <div id="apology-fold" class="vintage-card rounded-2xl p-6 sm:p-9 max-w-3xl mx-auto">
+        <div class="pin-dot"></div>
+        <button onclick="toggleFold()" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer group">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-dustyRose">Click to unfold letter</p>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold mt-1">Maaf akan hal yang tadi aku lakukan ya sayang...</h3>
+          </div>
+          <span id="fold-icon" class="w-10 h-10 rounded-full bg-cream text-sepia flex items-center justify-center border border-antiqueGold/40 group-hover:bg-dustyRose group-hover:text-parchment transition flex-shrink-0">
+            ▾
+          </span>
+        </button>
+
+        <div class="fold-content">
+          <div class="pt-6 mt-5 border-t border-dashed border-antiqueGold/35 font-body text-base sm:text-lg leading-relaxed space-y-4">
+            <p class="font-script text-2xl text-dustyRose">Sayangku,</p>
+            <p>
+              Maaf akan hal yang tadi aku lakukan ya sayang. Aku beneran ngerasa nggak enak kalau cara aku bersikap atau ngomong tadi bikin kamu kepikiran, kesel, atau sedih. Kamu itu orang yang paling aku sayang, dan aku nggak pernah mau bikin hari kamu jadi berat karena tingkahku.
+            </p>
+            <p>
+              Aku ngaku kadang masih suka kelepasan atau kurang peka, Sayang. Tapi pelan-pelan aku lagi belajar biar bisa lebih sabar, lebih lembut, dan lebih ngerti perasaan kamu. Makasih ya udah selalu sabar ngadepin aku dan tetap mau nerima aku apa adanya.
+            </p>
+
+            <!-- Playful Forgive Me / Still Pouting Buttons -->
+            <div class="pt-6 mt-6 border-t border-dashed border-antiqueGold/35 text-center">
+              <p class="font-display text-xl font-semibold mb-4">Gimana nih, Sayang?</p>
+              <div class="flex flex-wrap items-center justify-center gap-4 min-h-[70px]">
+                <button onclick="acceptForgiveness()" class="px-7 py-3 rounded-full bg-dustyRose text-parchment font-body font-medium shadow-md hover:bg-roseDark hover:scale-105 transition cursor-pointer">
+                  Forgive Me ❤️
+                </button>
+                <button id="later-btn" onmouseenter="dodgeLaterBtn()" onclick="dodgeLaterBtn()" class="px-6 py-3 rounded-full bg-cream text-sepia border border-antiqueGold/45 font-body font-medium shadow-sm transition-all duration-200 cursor-pointer">
+                  Still Pouting
+                </button>
+              </div>
+              <p id="forgive-reply" class="font-script text-2xl text-dustyRose mt-3 min-h-[32px]"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 9.7 KM MOTORCYCLE JOURNEY -->
+    <section id="journey" class="scroll-mt-10">
+      <div class="text-center mb-7">
+        <p class="font-script text-2xl text-dustyRose">Chapter II</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold">9.7 km Journey to You</h2>
+      </div>
+
+      <div class="vintage-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <span class="px-3 py-1 rounded-full bg-cream text-sepia border border-antiqueGold/35">His Home</span>
+            <span class="text-dustyRose">••►</span>
+            <span class="px-3 py-1 rounded-full bg-dustyRose/15 text-dustyRose border border-dustyRose/35">Her Home</span>
+          </div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-dustyRose"><span id="km-traveled">0.0</span> / 9.7 km</p>
+        </div>
+
+        <div class="relative w-full h-40 rounded-xl bg-gradient-to-b from-[#f3e8ce]/75 to-[#e6d5b3]/90 border border-antiqueGold/35 overflow-hidden flex items-end px-4 sm:px-8 pb-5 text-sepia">
+          <!-- Milestone Popup -->
+          <div id="milestone-banner" class="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-parchment/95 border border-dustyRose/40 shadow-sm font-script text-xl sm:text-2xl text-dustyRose whitespace-nowrap transition-all duration-300">
+            i miss u sb
+          </div>
+
+          <!-- His Home -->
+          <div class="absolute left-3 sm:left-6 bottom-9 flex flex-col items-center z-10">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+              <path d="M8 30L32 10L56 30V54H8V30Z" fill="#fffbf0" stroke="#5c4033" stroke-width="3"/>
+              <path d="M4 30L32 6L60 30" stroke="#b56576" stroke-width="4" stroke-linecap="round"/>
+              <rect x="26" y="36" width="12" height="18" fill="#b56576"/>
+            </svg>
+            <span class="font-mono text-[10px] bg-parchment/90 px-1.5 rounded">His Home</span>
+          </div>
+
+          <!-- Her Home -->
+          <div class="absolute right-3 sm:right-6 bottom-9 flex flex-col items-center z-10">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+              <path d="M8 30L32 10L56 30V54H8V30Z" fill="#fffbf0" stroke="#5c4033" stroke-width="3"/>
+              <path d="M4 30L32 6L60 30" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+              <rect x="26" y="36" width="12" height="18" fill="#c9a227"/>
+            </svg>
+            <span class="font-mono text-[10px] bg-parchment/90 px-1.5 rounded">Her Home</span>
+          </div>
+
+          <!-- Road -->
+          <div class="w-full h-2.5 bg-sepia/80 rounded-full relative flex items-center">
+            <div class="w-full border-t-2 border-dotted border-parchment"></div>
+            <div id="moto" class="absolute -top-11 transition-all duration-150 ease-linear z-20" style="left: 4%;">
+              <span class="text-3xl sm:text-4xl inline-block transform -scale-x-100 select-none drop-shadow">🏍️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-center gap-3">
+          <input id="ride-slider" type="range" min="0" max="100" value="0" oninput="updateRide(this.value)" class="vintage-slider w-full flex-1" />
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button onclick="startRide()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-dustyRose text-parchment font-body text-sm font-medium shadow-md hover:bg-roseDark transition whitespace-nowrap">
+              Play / Replay 🏍️
+            </button>
+            <button onclick="pauseRide()" class="px-4 py-2.5 rounded-full bg-cream text-sepia border border-antiqueGold/45 font-body text-sm font-medium hover:bg-dustyRose hover:text-parchment transition whitespace-nowrap">
+              Pause
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE POETRY POSTCARDS (FLIP & REVEAL DECK) -->
+    <section id="poetry" class="scroll-mt-10">
+      <div class="text-center mb-8">
+        <p class="font-script text-2xl text-dustyRose">Chapter III</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold">Poetry Postcards</h2>
+        <p class="font-body italic opacity-80 mt-1">Click any postcard to flip it in 3D and read what's in my heart.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Postcard 1 -->
+        <div class="perspective h-72 cursor-pointer" onclick="this.classList.toggle('flipped'); burstHearts(3);">
+          <div class="flip-inner">
+            <div class="flip-front vintage-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+              <div class="vintage-stamp px-2.5 py-1 text-[10px] font-mono uppercase text-dustyRose mb-3">Postcard 01</div>
+              <p class="font-script text-3xl text-dustyRose">"Thank you for being my bf"</p>
+              <span class="mt-4 font-mono text-xs opacity-70">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back vintage-card rounded-2xl p-6 flex flex-col justify-center overflow-y-auto">
+              <p class="font-body text-sm sm:text-base leading-relaxed italic">
+                "haloo sayang, i just want to say that tysm for being my bf. You are the reason that I try to be a little better as time goes by—not because you ask me to, but because of the love I found in you. You make me want to grow each day to face my fears instead of running away. Of all the gifts that life could bring, you make me want to be my best for everything."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postcard 2 -->
+        <div class="perspective h-72 cursor-pointer" onclick="this.classList.toggle('flipped'); burstHearts(3);">
+          <div class="flip-inner">
+            <div class="flip-front vintage-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+              <div class="vintage-stamp px-2.5 py-1 text-[10px] font-mono uppercase text-dustyRose mb-3">Postcard 02</div>
+              <p class="font-script text-3xl text-dustyRose">"A gentle version of me"</p>
+              <span class="mt-4 font-mono text-xs opacity-70">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back vintage-card rounded-2xl p-6 flex flex-col justify-center overflow-y-auto">
+              <p class="font-body text-sm sm:text-base leading-relaxed italic">
+                "You created a gentle version of me that was never supposed to exist. I was supposed to be full of anger and hatred, but you taught me that being gentle was needed to care for your fragile heart. Tysm sayang."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postcard 3 -->
+        <div class="perspective h-72 cursor-pointer" onclick="this.classList.toggle('flipped'); burstHearts(3);">
+          <div class="flip-inner">
+            <div class="flip-front vintage-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+              <div class="vintage-stamp px-2.5 py-1 text-[10px] font-mono uppercase text-dustyRose mb-3">Postcard 03</div>
+              <p class="font-script text-3xl text-dustyRose">"Sulit sekali untuk tidak digemari"</p>
+              <span class="mt-4 font-mono text-xs opacity-70">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back vintage-card rounded-2xl p-6 flex flex-col justify-center overflow-y-auto">
+              <p class="font-body text-sm sm:text-base leading-relaxed italic">
+                "Kau ini benar-benar, sulit sekali untuk tidak digemari. Senyummu itu saja bisa membuat hariku baik. Belum lagi, ketika kau tertawa—matamu ikut menyipit, pipimu ikut mengembung, gigimu terlihat, dan seketika, cakrawala seolah turut bahagia. Ah, sayang, boleh tidak, aku mencintaimu sedikit lebih lama dari yang sudah-sudah?"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postcard 4 -->
+        <div class="perspective h-72 cursor-pointer" onclick="this.classList.toggle('flipped'); burstHearts(3);">
+          <div class="flip-inner">
+            <div class="flip-front vintage-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+              <div class="vintage-stamp px-2.5 py-1 text-[10px] font-mono uppercase text-dustyRose mb-3">Postcard 04</div>
+              <p class="font-script text-3xl text-dustyRose">"Every letter in your name"</p>
+              <span class="mt-4 font-mono text-xs opacity-70">Tap to flip ↻</span>
+            </div>
+            <div class="flip-back vintage-card rounded-2xl p-6 flex flex-col justify-center overflow-y-auto">
+              <p class="font-body text-sm sm:text-base leading-relaxed italic">
+                "I love every letter in your name and the way they feel on my tongue. I recite them when you're away from me because it's the closest I can get to tasting you."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. "top 5 photo of u that i like" (INTERACTIVE POLAROID WALL + LIGHTBOX) -->
+    <section id="gallery" class="scroll-mt-10">
+      <div class="text-center mb-10">
+        <p class="font-script text-2xl text-dustyRose">Chapter IV</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold">top 5 photo of u that i like</h2>
+        <p class="font-body italic opacity-80 mt-1">Click any Polaroid to zoom in, or tap its corner icon to replace with a local file.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+        <!-- Polaroid 1 -->
+        <div class="polaroid w-full max-w-[270px] cursor-pointer" style="transform: rotate(-2deg);" onclick="openPolaroid('p-img-1', 'Favorite #1 — Cozy eyes behind your jacket')">
+          <div class="washi-tape"></div>
+          <div class="aspect-[4/5] bg-cream/75 overflow-hidden relative flex items-center justify-center text-center p-4">
+            <img id="p-img-1" src="d38fa580-5b83-4c54-baf2-459d7a5ce297_3.jpeg" alt="Photo 1" class="w-full h-full object-cover absolute inset-0" onerror="imgFallback(this, 'p-fb-1')" />
+            <label id="p-fb-1" onclick="event.stopPropagation()" class="hidden flex-col items-center justify-center cursor-pointer text-sepia/80">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="font-mono text-xs font-bold text-dustyRose">Photo #1</span>
+              <span class="text-[11px] mt-1 underline">Tap to upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p-img-1', 'p-fb-1')" />
+            </label>
+          </div>
+          <p class="font-script text-2xl text-center mt-3">Favorite #1</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid w-full max-w-[270px] cursor-pointer" style="transform: rotate(2.2deg);" onclick="openPolaroid('p-img-2', 'Favorite #2 — That cute sleepy pout')">
+          <div class="washi-tape"></div>
+          <div class="aspect-[4/5] bg-cream/75 overflow-hidden relative flex items-center justify-center text-center p-4">
+            <img id="p-img-2" src="d90516c3-d1e2-42a7-8c39-22a3a9e10f99_3.jpeg" alt="Photo 2" class="w-full h-full object-cover absolute inset-0" onerror="imgFallback(this, 'p-fb-2')" />
+            <label id="p-fb-2" onclick="event.stopPropagation()" class="hidden flex-col items-center justify-center cursor-pointer text-sepia/80">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="font-mono text-xs font-bold text-dustyRose">Photo #2</span>
+              <span class="text-[11px] mt-1 underline">Tap to upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p-img-2', 'p-fb-2')" />
+            </label>
+          </div>
+          <p class="font-script text-2xl text-center mt-3">Favorite #2</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid w-full max-w-[270px] cursor-pointer" style="transform: rotate(-1.5deg);" onclick="openPolaroid('p-img-3', 'Favorite #3 — Bright smile holding the cat')">
+          <div class="washi-tape"></div>
+          <div class="aspect-[4/5] bg-cream/75 overflow-hidden relative flex items-center justify-center text-center p-4">
+            <img id="p-img-3" src="a394f388-f764-42bb-aa74-9951c176f72e_3.jpeg" alt="Photo 3" class="w-full h-full object-cover absolute inset-0" onerror="imgFallback(this, 'p-fb-3')" />
+            <label id="p-fb-3" onclick="event.stopPropagation()" class="hidden flex-col items-center justify-center cursor-pointer text-sepia/80">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="font-mono text-xs font-bold text-dustyRose">Photo #3</span>
+              <span class="text-[11px] mt-1 underline">Tap to upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p-img-3', 'p-fb-3')" />
+            </label>
+          </div>
+          <p class="font-script text-2xl text-center mt-3">Favorite #3</p>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid w-full max-w-[270px] cursor-pointer" style="transform: rotate(2deg);" onclick="openPolaroid('p-img-4', 'Favorite #4 — Close-up wink that melts my heart')">
+          <div class="washi-tape"></div>
+          <div class="aspect-[4/5] bg-cream/75 overflow-hidden relative flex items-center justify-center text-center p-4">
+            <img id="p-img-4" src="e09fc768-42ac-4e0d-a905-69bac679be7d_3.jpeg" alt="Photo 4" class="w-full h-full object-cover absolute inset-0" onerror="imgFallback(this, 'p-fb-4')" />
+            <label id="p-fb-4" onclick="event.stopPropagation()" class="hidden flex-col items-center justify-center cursor-pointer text-sepia/80">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="font-mono text-xs font-bold text-dustyRose">Photo #4</span>
+              <span class="text-[11px] mt-1 underline">Tap to upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p-img-4', 'p-fb-4')" />
+            </label>
+          </div>
+          <p class="font-script text-2xl text-center mt-3">Favorite #4</p>
+        </div>
+
+        <!-- Polaroid 5 -->
+        <div class="polaroid w-full max-w-[270px] cursor-pointer" style="transform: rotate(-2.2deg);" onclick="openPolaroid('p-img-5', 'Favorite #5 — ujannya deres silly filter')">
+          <div class="washi-tape"></div>
+          <div class="aspect-[4/5] bg-cream/75 overflow-hidden relative flex items-center justify-center text-center p-4">
+            <img id="p-img-5" src="de33737a-e480-4bc3-86ff-6918eebd7b9a_3.jpeg" alt="Photo 5" class="w-full h-full object-cover absolute inset-0" onerror="imgFallback(this, 'p-fb-5')" />
+            <label id="p-fb-5" onclick="event.stopPropagation()" class="hidden flex-col items-center justify-center cursor-pointer text-sepia/80">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="font-mono text-xs font-bold text-dustyRose">Photo #5</span>
+              <span class="text-[11px] mt-1 underline">Tap to upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event, 'p-img-5', 'p-fb-5')" />
+            </label>
+          </div>
+          <p class="font-script text-2xl text-center mt-3">Favorite #5</p>
+        </div>
+      </div>
+
+      <p class="font-script text-2xl sm:text-3xl text-dustyRose text-center mt-10">
+        "it will never make me satisfied, i wanna meet u irl sayang :cc"
+      </p>
+    </section>
+
+    <!-- 7. ROMANTIC INTERACTIVE MINI-GAMES (NO REASON JAR) -->
+    <section id="games" class="scroll-mt-10">
+      <div class="text-center mb-10">
+        <p class="font-script text-2xl text-dustyRose">Chapter V</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold">Romantic Mini-Games</h2>
+      </div>
+
+      <div class="space-y-10 max-w-3xl mx-auto">
+
+        <!-- GAME 1: LOVE MEMORY MATCH -->
+        <div class="vintage-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-display text-2xl font-semibold">1. Love Memory Match</h3>
+              <p class="font-body text-sm italic opacity-80">Match all 6 vintage pairs to unlock a sweet message.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs font-bold text-dustyRose">Moves: <span id="mem-moves">0</span></span>
+              <button onclick="initMemory()" class="px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 font-mono text-xs hover:bg-dustyRose hover:text-parchment transition">
+                Reset
+              </button>
+            </div>
+          </div>
+          <div id="mem-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-w-md mx-auto"></div>
+          <p id="mem-win" class="font-script text-2xl text-dustyRose text-center mt-4 min-h-[32px]"></p>
+        </div>
+
+        <!-- GAME 2: CATCH THE FALLING HEARTS (15 HEARTS FOR COUPON) -->
+        <div class="vintage-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display text-2xl font-semibold">2. Catch the Falling Hearts</h3>
+              <p class="font-body text-sm italic opacity-80">Collect 15 hearts to unlock your secret love coupon!</p>
+            </div>
+            <button onclick="startCatch()" class="px-5 py-2 rounded-full bg-dustyRose text-parchment font-body text-sm font-medium hover:bg-roseDark transition shadow-sm">
+              Start Game ❤️
+            </button>
+          </div>
+          <div class="mb-3">
+            <div class="flex justify-between font-mono text-xs font-bold mb-1">
+              <span>Hearts Collected</span>
+              <span class="text-dustyRose"><span id="catch-score">0</span> / 15</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-cream overflow-hidden border border-antiqueGold/30">
+              <div id="love-bar" class="h-full bg-dustyRose transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div id="catch-arena" class="relative w-full h-60 rounded-xl bg-gradient-to-b from-cream/45 to-cream border border-antiqueGold/35 overflow-hidden flex items-center justify-center select-none text-sepia">
+            <span class="font-script text-2xl opacity-75">Press "Start Game" to begin!</span>
+          </div>
+        </div>
+
+        <!-- GAME 3: "HOW MUCH DO YOU MISS ME?" LOVE METER & 4-QUESTION QUIZ -->
+        <div class="vintage-card rounded-2xl p-6 sm:p-8">
+          <h3 class="font-display text-2xl font-semibold mb-1">3. "How Much Do You Miss Me?" Love Meter &amp; Quiz</h3>
+          <p class="font-body text-sm italic opacity-80 mb-5">Slide the meter past 100% and answer 4 cute questions!</p>
+
+          <!-- Love Meter Slider -->
+          <div class="p-4 rounded-xl bg-cream/60 text-sepia border border-antiqueGold/30 mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-xs uppercase">Miss-Me Meter</span>
+              <span id="meter-val" class="font-display text-xl font-bold text-dustyRose">100%</span>
+            </div>
+            <input type="range" min="0" max="150" value="100" oninput="updateMissMeter(this.value)" class="vintage-slider w-full" />
+            <p id="meter-msg" class="font-script text-xl text-dustyRose text-center mt-2">Overflowing with love already!</p>
+          </div>
+
+          <!-- 4-Question Trivia Quiz -->
+          <div id="quiz-box" class="space-y-4">
+            <p id="quiz-q" class="font-display text-lg font-medium"></p>
+            <div id="quiz-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <p id="quiz-feedback" class="font-script text-2xl text-dustyRose min-h-[28px]"></p>
+          </div>
+          <div id="quiz-done" class="hidden text-center py-4">
+            <p class="font-script text-3xl text-dustyRose">You passed with infinity love points, Sayang! 👑❤️</p>
+            <button onclick="resetQuiz()" class="mt-3 px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 font-mono text-xs hover:bg-dustyRose hover:text-parchment transition">
+              Play Again
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 4: SCRATCH / REVEAL SWEET NOTE CARDS -->
+        <div class="vintage-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display text-2xl font-semibold">4. Scratch &amp; Reveal Sweet Notes</h3>
+              <p class="font-body text-sm italic opacity-80">Rub or tap each sealed love slip to reveal a secret note for Sayang.</p>
+            </div>
+            <button onclick="resetScratchNotes()" class="px-4 py-1.5 rounded-full bg-cream text-sepia border border-antiqueGold/40 font-mono text-xs hover:bg-dustyRose hover:text-parchment transition">
+              Seal Again
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="relative h-36 rounded-xl bg-cream/80 text-sepia border border-antiqueGold/40 p-4 flex flex-col items-center justify-center text-center overflow-hidden">
+              <p class="font-script text-2xl text-dustyRose leading-snug">"Senyum kamu bikin hariku langsung cerah, Sayang."</p>
+              <canvas data-scratch class="absolute inset-0 w-full h-full cursor-pointer"></canvas>
+            </div>
+            <div class="relative h-36 rounded-xl bg-cream/80 text-sepia border border-antiqueGold/40 p-4 flex flex-col items-center justify-center text-center overflow-hidden">
+              <p class="font-script text-2xl text-dustyRose leading-snug">"9.7 km itu nggak ada apa-apanya dibanding kangenku ke kamu."</p>
+              <canvas data-scratch class="absolute inset-0 w-full h-full cursor-pointer"></canvas>
+            </div>
+            <div class="relative h-36 rounded-xl bg-cream/80 text-sepia border border-antiqueGold/40 p-4 flex flex-col items-center justify-center text-center overflow-hidden">
+              <p class="font-script text-2xl text-dustyRose leading-snug">"Peluk erat buat kamu malam ini, Sayangku ❤️"</p>
+              <canvas data-scratch class="absolute inset-0 w-full h-full cursor-pointer"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center pb-28 px-4 font-body text-sm opacity-75">
+    Crafted with love for <strong>Sayang</strong> • Always yours.
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    /* Toast Helper */
+    let toastTimer;
+    function showToast(msg, icon = '💌') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    /* Intro Envelope Opening */
+    function openIntroEnvelope() {
+      const intro = document.getElementById('intro-screen');
+      if (intro) intro.classList.add('opened');
+      burstHearts(14);
+      startTypewriter();
+    }
+    window.openIntroEnvelope = openIntroEnvelope;
+
+    /* Floating Petals / Stars */
+    let particlesOn = true;
+    function renderParticles() {
+      const c = document.getElementById('particle-container');
+      c.innerHTML = '';
+      if (!particlesOn) return;
+      const isNight = document.body.classList.contains('night-glow');
+      const syms = isNight ? ['✦', '✧', '·', '⋆'] : ['🌸', '♡', '✿', '✦'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-particle ' + (isNight ? 'text-antiqueGold/60' : 'text-dustyRose/45');
+        el.textContent = syms[i % syms.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (11 + Math.random() * 11) + 'px';
+        el.style.animationDuration = (14 + Math.random() * 15) + 's';
+        el.style.animationDelay = (-Math.random() * 20) + 's';
+        c.appendChild(el);
+      }
+    }
+    function toggleParticles() {
+      particlesOn = !particlesOn;
+      document.getElementById('particle-toggle-btn').textContent = particlesOn ? '🌸 Floating Petals: ON' : '🌸 Floating Petals: OFF';
+      renderParticles();
+    }
+
+    /* Night Glow Toggle */
+    function toggleNightGlow() {
+      const isNight = document.body.classList.toggle('night-glow');
+      document.getElementById('night-toggle-btn').textContent = isNight ? '☀️ Warm Parchment Mode' : '🌙 Turn on Night Glow';
+      renderParticles();
+    }
+
+    /* Heart Burst Confetti */
+    function burstHearts(count = 12) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart-burst text-2xl';
+        h.textContent = ['❤️', '💖', '💌', '🌹'][i % 4];
+        h.style.left = (20 + Math.random() * 60) + 'vw';
+        h.style.top = (40 + Math.random() * 35) + 'vh';
+        h.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1400);
+      }
+    }
+
+    /* Goodnight Typewriter */
+    const goodnightMessage = "Goodnight, my love. I hope you know how deeply you have my heart. You've become such an important part of my world, and I'm so grateful for you and for every moment we share. I just want you to know that I see you, appreciate you, and believe in you. I hope you fall asleep tonight knowing you are loved, valued, and always on my mind. No matter what tomorrow brings, I'll be here rooting for you and loving you through it all. Sleep good, ml. I love you more than words can explain. Goodnight, my handsome boy.";
+    let twTimer;
+    function startTypewriter() {
+      clearInterval(twTimer);
+      const el = document.getElementById('typewriter-text');
+      el.textContent = '';
+      let i = 0;
+      twTimer = setInterval(() => {
+        el.textContent += goodnightMessage.charAt(i);
+        i++;
+        if (i >= goodnightMessage.length) clearInterval(twTimer);
+      }, 24);
+    }
+    function revealGoodnightInstant() {
+      clearInterval(twTimer);
+      document.getElementById('typewriter-text').textContent = goodnightMessage;
+    }
+    function replayTypewriter() {
+      startTypewriter();
+    }
+
+    /* Folded Apology Note */
+    function toggleFold() {
+      const f = document.getElementById('apology-fold');
+      const open = f.classList.toggle('fold-open');
+      document.getElementById('fold-icon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+    function acceptForgiveness() {
+      document.getElementById('forgive-reply').textContent = 'Yeay! Makasih banyak Sayangku, love you endlessly! ❤️';
+      burstHearts(20);
+      showToast('Sayang memaafkan! 💕', '🎉');
+    }
+    let dodgeCount = 0;
+    function dodgeLaterBtn() {
+      const btn = document.getElementById('later-btn');
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 40;
+      dodgeCount++;
+      btn.style.transform = `translate(${x}px, ${y}px) scale(${Math.max(0.7, 1 - dodgeCount * 0.05)})`;
+      document.getElementById('forgive-reply').textContent = 'Jangan ngambek lama-lama dong Sayang... klik Forgive Me ya 🥺';
+    }
+
+    /* 9.7 km Motorcycle Journey */
+    let rideTimer;
+    function updateRide(val) {
+      const pct = Number(val);
+      const kmTraveled = (9.7 * (pct / 100)).toFixed(1);
+      document.getElementById('km-traveled').textContent = kmTraveled;
+      document.getElementById('moto').style.left = (4 + pct * 0.8) + '%';
+      const banner = document.getElementById('milestone-banner');
+      if (pct >= 100) banner.textContent = 'i miss u sb — sampai di rumah kamu! ❤️';
+      else if (pct >= 70) banner.textContent = 'Tinggal dikit lagi, Sayang... i miss u sb!';
+      else if (pct >= 35) banner.textContent = 'Setengah jalan ngelewatin rindu buat Sayang';
+      else banner.textContent = 'i miss u sb';
+    }
+    function startRide() {
+      clearInterval(rideTimer);
+      const s = document.getElementById('ride-slider');
+      let v = Number(s.value) >= 100 ? 0 : Number(s.value);
+      s.value = v;
+      updateRide(v);
+      rideTimer = setInterval(() => {
+        v += 2;
+        if (v >= 100) {
+          v = 100;
+          clearInterval(rideTimer);
+          burstHearts(12);
+        }
+        s.value = v;
+        updateRide(v);
+      }, 40);
+    }
+    function pauseRide() {
+      clearInterval(rideTimer);
+      showToast('Ride paused', '⏸️');
+    }
+
+    /* Polaroids & Lightbox */
+    function imgFallback(img, fbId) {
+      if (!img) return;
+      img.classList.add('hidden');
+      const fb = document.getElementById(fbId);
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      }
+    }
+    window.imgFallback = imgFallback;
+
+    function uploadPhoto(e, imgId, fbId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        fb.classList.add('hidden');
+        fb.classList.remove('flex');
+        showToast('Photo updated! 📸', '✨');
+      };
+      r.readAsDataURL(file);
+    }
+    function openPolaroid(imgId, caption) {
+      const img = document.getElementById(imgId);
+      if (!img || img.classList.contains('hidden') || !img.src) return;
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    /* Vinyl Song Player (Audio Only) */
+    const bgSong = document.getElementById('bg-song');
+    const vinylDisc = document.getElementById('vinyl-disc');
+
+    function syncPlayerUI(isPlaying) {
+      if (isPlaying) {
+        vinylDisc.classList.add('vinyl-spin');
+        document.getElementById('play-icon').textContent = '❚❚';
+        document.getElementById('play-text').textContent = 'Pause';
+      } else {
+        vinylDisc.classList.remove('vinyl-spin');
+        document.getElementById('play-icon').textContent = '▶';
+        document.getElementById('play-text').textContent = 'Play';
+      }
+    }
+
+    function toggleSong() {
+      if (bgSong.paused) {
+        bgSong.play().then(() => {
+          syncPlayerUI(true);
+          showToast('Playing "Pretty Boy • With Me" 🎵', '✨');
+        }).catch(() => {
+          showToast('Tap "Load Audio" or check song file to play!', '🎵');
+        });
+      } else {
+        bgSong.pause();
+        syncPlayerUI(false);
+      }
+    }
+
+    function loadLocalSong(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgSong.src = URL.createObjectURL(file);
+      document.getElementById('track-title').textContent = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('track-artist').textContent = 'The Neighbourhood • Local Audio';
+      document.getElementById('song-status').textContent = 'Loaded: ' + file.name;
+      bgSong.play().then(() => {
+        syncPlayerUI(true);
+        showToast('Playing ' + file.name + ' 🎵', '✨');
+      }).catch(() => {});
+    }
+
+    bgSong.addEventListener('play', () => syncPlayerUI(true));
+    bgSong.addEventListener('pause', () => syncPlayerUI(false));
+
+    /* Game 1: Love Memory Match */
+    const memSyms = ['❤️', '💌', '🏍️', '🌹', '💍', '⭐'];
+    let memFlipped = [], memMatched = 0, memMoves = 0;
+    function initMemory() {
+      const g = document.getElementById('mem-grid');
+      g.innerHTML = '';
+      document.getElementById('mem-win').textContent = '';
+      memFlipped = []; memMatched = 0; memMoves = 0;
+      document.getElementById('mem-moves').textContent = '0';
+      [...memSyms, ...memSyms].sort(() => Math.random() - 0.5).forEach((s) => {
+        const b = document.createElement('button');
+        b.className = 'perspective h-20 w-full cursor-pointer';
+        b.dataset.sym = s;
+        b.innerHTML = `
+          <div class="flip-inner rounded-xl">
+            <div class="flip-front rounded-xl bg-dustyRose text-parchment flex items-center justify-center text-xl shadow border border-antiqueGold/40">❦</div>
+            <div class="flip-back rounded-xl bg-cream text-sepia text-3xl flex items-center justify-center border border-antiqueGold/40">${s}</div>
+          </div>`;
+        b.onclick = () => {
+          if (memFlipped.length === 2 || b.classList.contains('flipped') || b.classList.contains('matched')) return;
+          b.classList.add('flipped');
+          memFlipped.push(b);
+          if (memFlipped.length === 2) {
+            memMoves++;
+            document.getElementById('mem-moves').textContent = memMoves;
+            const [x, y] = memFlipped;
+            if (x.dataset.sym === y.dataset.sym) {
+              x.classList.add('matched'); y.classList.add('matched');
+              memMatched += 2; memFlipped = [];
+              if (memMatched === memSyms.length * 2) {
+                document.getElementById('mem-win').textContent = 'You matched them all in ' + memMoves + ' moves, Sayang! ❤️';
+                burstHearts(14);
+              }
+            } else {
+              setTimeout(() => { x.classList.remove('flipped'); y.classList.remove('flipped'); memFlipped = []; }, 650);
+            }
+          }
+        };
+        g.appendChild(b);
+      });
+    }
+
+    /* Game 2: Catch 15 Hearts */
+    let catchScore = 0, catchSpawner;
+    function startCatch() {
+      clearInterval(catchSpawner);
+      const arena = document.getElementById('catch-arena');
+      arena.innerHTML = '';
+      catchScore = 0;
+      document.getElementById('catch-score').textContent = '0';
+      document.getElementById('love-bar').style.width = '0%';
+      catchSpawner = setInterval(() => {
+        if (catchScore >= 15) return;
+        const h = document.createElement('button');
+        h.textContent = ['❤️', '💖', '💕'][Math.floor(Math.random() * 3)];
+        h.className = 'absolute text-3xl cursor-pointer transition-transform hover:scale-125';
+        h.style.left = (6 + Math.random() * 82) + '%';
+        h.style.top = (10 + Math.random() * 72) + '%';
+        h.onclick = () => {
+          catchScore++;
+          document.getElementById('catch-score').textContent = catchScore;
+          document.getElementById('love-bar').style.width = Math.min(100, (catchScore / 15) * 100) + '%';
+          h.remove();
+          if (catchScore >= 15) {
+            clearInterval(catchSpawner);
+            arena.innerHTML = '<div class="p-4 text-center"><p class="font-mono text-xs uppercase text-dustyRose">Secret Love Coupon Unlocked!</p><p class="font-script text-3xl mt-1">1x Unlimited IRL Hugs &amp; Kisses — Redeemable Anytime ❤️</p></div>';
+            burstHearts(20);
+          }
+        };
+        arena.appendChild(h);
+        setTimeout(() => h.remove(), 1450);
+      }, 600);
+    }
+
+    /* Game 3: Miss-Me Meter & 4-Question Quiz */
+    function updateMissMeter(val) {
+      document.getElementById('meter-val').textContent = val > 100 ? val + '% (BROKEN!)' : val + '%';
+      document.getElementById('meter-msg').textContent = val > 100
+        ? 'You broke the meter!! i miss u sb, Sayang! ❤️'
+        : (val > 60 ? 'That is a whole lot of missing me!' : 'Slide it all the way past 100%!');
+    }
+    const quizData = [
+      { q: '1. Berapa jarak dari rumah kamu ke rumah aku?', opts: ['3.2 km', '9.7 km', '20 km', 'Sejauh bintang'] },
+      { q: '2. Lagu apa yang nemenin kita di website ini?', opts: ['Pretty Boy — The Neighbourhood', 'Jazz Malam', 'Suara Hujan', 'Acoustic Pop'] },
+      { q: '3. Apa yang bikin senyum kamu susah banget dilupain?', opts: ['Mata menyipit', 'Pipi mengembung', 'Gigi terlihat', 'Semuanya bikin cakrawala ikut bahagia!'] },
+      { q: '4. Siapa cowok paling bikin aku bersyukur?', opts: ['Sayangku ini', 'My handsome boy', 'My bf', 'Semua jawaban benar!'] }
+    ];
+    let qIdx = 0;
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      document.getElementById('quiz-q').textContent = item.q;
+      const o = document.getElementById('quiz-opts');
+      o.innerHTML = '';
+      item.opts.forEach((opt) => {
+        const b = document.createElement('button');
+        b.className = 'p-3 rounded-xl bg-cream text-sepia border border-antiqueGold/40 text-sm text-left hover:bg-dustyRose hover:text-parchment transition cursor-pointer';
+        b.textContent = opt;
+        b.onclick = () => {
+          document.getElementById('quiz-feedback').textContent = 'Gemas banget jawabanmu, Sayang! 💕';
+          burstHearts(4);
+          qIdx++;
+          setTimeout(() => {
+            if (qIdx >= quizData.length) {
+              document.getElementById('quiz-box').classList.add('hidden');
+              document.getElementById('quiz-done').classList.remove('hidden');
+              burstHearts(16);
+            } else {
+              document.getElementById('quiz-feedback').textContent = '';
+              renderQuiz();
+            }
+          }, 550);
+        };
+        o.appendChild(b);
+      });
+    }
+    function resetQuiz() {
+      qIdx = 0;
+      document.getElementById('quiz-box').classList.remove('hidden');
+      document.getElementById('quiz-done').classList.add('hidden');
+      renderQuiz();
+    }
+
+    /* Game 4: Scratch / Reveal Sweet Note Cards */
+    function initScratchNotes() {
+      const canvases = document.querySelectorAll('canvas[data-scratch]');
+      canvases.forEach((cvs, idx) => {
+        const parent = cvs.parentElement;
+        cvs.width = parent.clientWidth || 240;
+        cvs.height = parent.clientHeight || 144;
+        const ctx = cvs.getContext('2d');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#b56576';
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+        ctx.strokeStyle = 'rgba(253, 246, 227, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(8, 8, cvs.width - 16, cvs.height - 16);
+        ctx.fillStyle = '#fdf6e3';
+        ctx.font = 'bold 14px "Courier Prime", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('SCRATCH / TAP #' + (idx + 1), cvs.width / 2, cvs.height / 2 - 4);
+        ctx.font = 'italic 12px "Lora", serif';
+        ctx.fillText('Reveal sweet note', cvs.width / 2, cvs.height / 2 + 16);
+
+        let scratching = false;
+        const scratchAt = (clientX, clientY) => {
+          const rect = cvs.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+        };
+
+        cvs.onmousedown = (e) => { scratching = true; scratchAt(e.clientX, e.clientY); };
+        window.addEventListener('mouseup', () => { scratching = false; });
+        cvs.onmousemove = (e) => { if (scratching) scratchAt(e.clientX, e.clientY); };
+        cvs.onclick = (e) => {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillRect(0, 0, cvs.width, cvs.height);
+          burstHearts(3);
+        };
+        cvs.ontouchstart = (e) => {
+          if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        };
+        cvs.ontouchmove = (e) => {
+          if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        };
+      });
+    }
+    function resetScratchNotes() {
+      initScratchNotes();
+      showToast('Love slips sealed again!', '💌');
+    }
+
+    window.onload = function () {
+      renderParticles();
+      startTypewriter();
+      initMemory();
+      renderQuiz();
+      initScratchNotes();
+    };
+  </script>
+</body>
+</html>
